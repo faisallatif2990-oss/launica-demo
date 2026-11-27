@@ -78,46 +78,44 @@
       .count-dot[hidden]{ display:none; }
       @media (max-width:760px){ .nav-links{ display:none; } .wordmark .wm-name{ font-size:21px; } }
 
+      /* ---------- Sparks (fixed ember stage) ---------- */
+      #sparks{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+      main, footer{ position:relative; z-index:1; }
+
       /* ---------- Hero ---------- */
-      .hero{ position:relative; overflow:hidden; padding:136px 0 72px; background:var(--bg); }
-      #sparks{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-      .hero-grid{ position:relative; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; }
+      .hero{ position:relative; overflow:hidden; padding:128px 0 88px; text-align:center; }
       .hero h1{
-        font-family:"Anton",sans-serif; font-weight:400; margin:0;
-        font-size:clamp(56px,9.2vw,124px); line-height:.98; letter-spacing:.005em; text-transform:uppercase;
+        font-family:"Anton",sans-serif; font-weight:400; margin:0; text-transform:uppercase;
+        font-size:clamp(54px,10.5vw,150px); line-height:.98; letter-spacing:.005em;
       }
       .hero h1 .fire-word{ color:var(--ember); }
-      .hero-sub{ margin:28px 0 0; color:var(--cream-2); font-size:17px; max-width:46ch; }
-      .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+      .hero-obj{ position:relative; width:min(430px,82vw); margin:46px auto 0; }
+      .hero-obj::before{
+        content:""; position:absolute; inset:-16% -12%; z-index:0;
+        background:radial-gradient(closest-side, rgba(255,122,26,.32), rgba(255,122,26,0) 72%);
+      }
+      .hero-obj .disc{
+        position:relative; z-index:1; border-radius:50%; overflow:hidden; aspect-ratio:1;
+        box-shadow:0 0 90px rgba(255,122,26,.28), 0 30px 60px rgba(0,0,0,.55);
+        animation:floaty 6.5s ease-in-out infinite;
+      }
+      .hero-obj .disc img{ width:100%; height:100%; object-fit:cover; }
+      .fire-ring{ position:absolute; left:50%; bottom:-30px; transform:translateX(-50%); width:118%; z-index:2; pointer-events:none; animation:flicker 2.6s ease-in-out infinite; }
+      .fire-ring ellipse{ fill:none; stroke:var(--ember); stroke-width:1.8; }
+      .fire-ring .ring-2{ stroke:var(--ember-deep); opacity:.5; }
+      @keyframes floaty{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+      @keyframes flicker{ 0%,100%{ opacity:.85; } 45%{ opacity:1; } 60%{ opacity:.68; } }
+      .hero-cap{ margin:54px auto 0; color:var(--muted); font-size:13.5px; letter-spacing:.05em; }
+      .hero-cap strong{ color:var(--cream-2); }
+      .hero-sub{ margin:26px auto 0; font-size:clamp(19px,2.4vw,24px); color:var(--cream); font-weight:600; }
+      .hero-desc{ margin:12px auto 0; color:var(--cream-2); font-size:16px; max-width:56ch; }
+      .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; justify-content:center; }
       .hero-cta .btn{ padding:12px 26px; font-size:15px; }
-      .rating-line{ display:flex; align-items:center; gap:10px; margin-top:36px; color:var(--cream-2); font-size:14px; flex-wrap:wrap; }
+      .rating-line{ display:flex; align-items:center; justify-content:center; gap:10px; margin-top:34px; color:var(--cream-2); font-size:14px; flex-wrap:wrap; }
       .rating-line svg{ flex:none; }
       .rating-line strong{ color:var(--cream); font-variant-numeric:tabular-nums; }
       .rating-sep{ width:4px; height:4px; border-radius:50%; background:var(--muted); }
-      .hero-fig{ position:relative; justify-self:center; width:min(400px,84vw); }
-      .hero-fig .arch{
-        border-radius:200px 200px 20px 20px; overflow:hidden;
-        border:1px solid var(--line);
-      }
-      .hero-fig .arch img{ width:100%; height:520px; object-fit:cover; }
-      .fire-ring{
-        position:absolute; left:50%; bottom:-26px; transform:translateX(-50%);
-        width:112%; max-width:460px; pointer-events:none;
-      }
-      .fire-ring ellipse{ fill:none; stroke:var(--ember); stroke-width:1.6; opacity:.9; }
-      .fire-ring .ring-2{ stroke:var(--ember-deep); opacity:.45; }
-      .hero-tag{
-        position:absolute; top:18px; right:-6px; background:var(--surface-2);
-        border:1px solid var(--line); border-radius:12px; padding:10px 14px;
-        font-size:13px; color:var(--cream-2); line-height:1.35; max-width:190px;
-      }
-      .hero-tag strong{ color:var(--cream); display:block; font-size:14px; }
-      @media (max-width:900px){
-        .hero{ padding:112px 0 64px; }
-        .hero-grid{ grid-template-columns:1fr; gap:44px; }
-        .hero-fig .arch img{ height:440px; }
-        .hero-tag{ right:4px; }
-      }
+      @media (max-width:900px){ .hero{ padding:110px 0 72px; } }
 
       /* ---------- Sections ---------- */
       section{ position:relative; }
@@ -126,22 +124,30 @@
       .sec-note{ color:var(--muted); font-size:15px; max-width:52ch; margin:0; }
 
       /* ---------- The Build ---------- */
-      .build{ background:var(--bg-2); border-block:1px solid var(--line-soft); }
-      .build-pin{ position:sticky; top:0; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:96px 0 48px; overflow:hidden; }
-      .build-stage{ position:relative; width:min(680px,100%); margin:36px auto 0; }
-      .build-frame{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); aspect-ratio:4/3; background:var(--surface); }
-      .build-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s var(--ease); }
-      .build-frame img.on{ opacity:1; }
-      .build-frame{ position:relative; }
-      .build-ring{ position:absolute; left:50%; bottom:-20px; transform:translateX(-50%); width:70%; pointer-events:none; opacity:0; transition:opacity .5s var(--ease); }
-      .build-ring.show{ opacity:1; }
-      .build-cap{ min-height:84px; margin-top:36px; text-align:center; }
-      .build-cap .step-no{ color:var(--ember); font-weight:700; font-size:13px; letter-spacing:.18em; }
-      .build-cap h3{ margin:6px 0 4px; font-size:24px; font-weight:600; }
-      .build-cap p{ margin:0; color:var(--muted); font-size:15px; }
-      .build-dots{ display:flex; gap:8px; justify-content:center; margin-top:20px; }
+      .build{ border-block:1px solid var(--line-soft); }
+      .build-pin{ position:sticky; top:0; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding:92px 0 40px; overflow:hidden; text-align:center; }
+      .build-kicker{ display:inline-flex; align-items:center; background:var(--ember); color:var(--ember-ink); font-weight:700; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; border-radius:999px; padding:7px 16px; }
+      .build-title{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; margin:18px 0 0; font-size:clamp(40px,9vw,104px); line-height:.98; }
+      .build-title.pop{ animation:titlepop .55s var(--ease); }
+      @keyframes titlepop{ 0%{ opacity:0; transform:translateY(22px); } 100%{ opacity:1; transform:translateY(0); } }
+      .build-note{ color:var(--muted); font-size:15px; margin:14px auto 0; max-width:52ch; }
+      .build-stage{ position:relative; width:min(430px,80vw); margin:34px auto 0; }
+      .build-disc{ position:relative; border-radius:50%; overflow:hidden; aspect-ratio:1; background:var(--surface); box-shadow:0 0 80px rgba(255,122,26,.16), 0 26px 54px rgba(0,0,0,.5); }
+      .build-disc img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.14) translateY(-30px) rotate(-2deg); transition:opacity .45s var(--ease), transform .65s var(--ease); }
+      .build-disc img.on{ opacity:1; transform:scale(1) translateY(0) rotate(0deg); }
+      .build-ring{ position:absolute; left:50%; bottom:-24px; transform:translateX(-50%); width:116%; pointer-events:none; opacity:0; transition:opacity .6s var(--ease); }
+      .build-ring.show{ opacity:1; animation:flicker 2.6s ease-in-out infinite; }
+      .build-cap{ min-height:52px; margin:46px auto 0; max-width:52ch; }
+      .build-cap p{ margin:0; color:var(--cream-2); font-size:16.5px; }
+      .build-dots{ display:flex; gap:8px; justify-content:center; margin-top:18px; }
       .build-dots span{ width:28px; height:4px; border-radius:2px; background:var(--surface-2); transition:background-color .3s var(--ease); }
       .build-dots span.on{ background:var(--ember); }
+      @media (max-width:600px){
+        .build-pin{ padding:84px 0 28px; }
+        .build-stage{ margin-top:24px; }
+        .build-cap{ margin-top:34px; min-height:48px; }
+        .build-cap p{ font-size:15px; }
+      }
       .build-static{ display:none; }
       .no-anim .build-pin{ position:static; min-height:0; }
       .no-anim .build-scroll{ display:none; }
@@ -151,18 +157,28 @@
       .build-static figcaption strong{ color:var(--cream); display:block; font-size:15px; }
 
       /* ---------- The Bite ---------- */
-      .bite{ padding:104px 0; }
-      .bite-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:center; }
-      .bite p.lede{ color:var(--cream-2); font-size:17px; margin:24px 0 0; max-width:48ch; }
-      .bite-points{ margin:28px 0 36px; padding:0; list-style:none; display:grid; gap:14px; }
-      .bite-points li{ display:flex; gap:12px; color:var(--cream-2); font-size:15px; }
+      .bite{ padding:110px 0; text-align:center; }
+      .bite p.lede{ color:var(--cream-2); font-size:17px; margin:22px auto 0; max-width:56ch; }
+      .bite-fig{ position:relative; width:min(680px,100%); margin:46px auto 0; }
+      .bite-fig .ph{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); }
+      .bite-fig img{ width:100%; height:480px; object-fit:cover; }
+      .steam{ position:absolute; top:-6px; left:0; right:0; height:130px; pointer-events:none; }
+      .steam span{ position:absolute; bottom:0; width:26px; height:74px; border-radius:50%; background:radial-gradient(closest-side, rgba(242,232,213,.5), rgba(242,232,213,0) 70%); filter:blur(7px); opacity:0; animation:steamrise 3.6s ease-in-out infinite; }
+      .steam span:nth-child(1){ left:37%; }
+      .steam span:nth-child(2){ left:49%; height:94px; animation-delay:1.2s; }
+      .steam span:nth-child(3){ left:60%; animation-delay:2.3s; }
+      @keyframes steamrise{ 0%{ transform:translateY(14px) scaleX(1); opacity:0; } 35%{ opacity:.75; } 100%{ transform:translateY(-64px) scaleX(1.7); opacity:0; } }
+      .btn-outline{ background:transparent; color:var(--ember); border:1.5px solid var(--ember); }
+      .btn-outline:hover{ background:var(--ember); color:var(--ember-ink); }
+      .bite-cta{ margin-top:40px; }
+      .bite-cta .btn{ padding:13px 36px; font-size:15px; letter-spacing:.08em; text-transform:uppercase; }
+      .bite-points{ margin:46px auto 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:920px; text-align:left; }
+      .bite-points li{ display:flex; gap:10px; color:var(--cream-2); font-size:14.5px; }
       .bite-points svg{ flex:none; margin-top:2px; }
-      .bite-fig{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); }
-      .bite-fig img{ width:100%; height:520px; object-fit:cover; }
       @media (max-width:900px){
-        .bite{ padding:72px 0; }
-        .bite-grid{ grid-template-columns:1fr; gap:36px; }
-        .bite-fig img{ height:340px; }
+        .bite{ padding:76px 0; }
+        .bite-fig img{ height:320px; }
+        .bite-points{ grid-template-columns:1fr; gap:14px; }
       }
 
       /* ---------- Menu ---------- */
@@ -315,11 +331,13 @@
       .confirm-center{ text-align:center; }
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; }
-        *{ transition:none !important; }
+        *{ transition:none !important; animation:none !important; }
       }
     </style>
   </head>
   <body>
+
+    <canvas id="sparks" aria-hidden="true"></canvas>
 
     <header class="nav">
       <div class="wrap nav-in">
@@ -343,32 +361,30 @@
     <main id="top">
       <!-- HERO -->
       <section class="hero">
-        <canvas id="sparks" aria-hidden="true"></canvas>
-        <div class="wrap hero-grid">
-          <div>
-            <h1>Birria,<br />cheese,<br /><span class="fire-word">fire.</span></h1>
-            <p class="hero-sub">Slow-braised birria folded into handmade corn tortillas with melted cheese, crisped on the plancha and served with the consommé it was born in. Boyle Heights, from the truck window to your hands.</p>
-            <div class="hero-cta">
-              <a class="btn btn-ember" href="#menu">Order pickup</a>
-              <a class="btn btn-ghost" href="#build">Watch it build</a>
-            </div>
-            <div class="rating-line">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="#ff7a1a" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>
-              <span><strong>4.7</strong> rating</span>
-              <span class="rating-sep" aria-hidden="true"></span>
-              <span>~1,030 Google reviews</span>
-              <span class="rating-sep" aria-hidden="true"></span>
-              <span>@tacosybirrialaunica on Instagram</span>
-            </div>
-          </div>
-          <figure class="hero-fig" style="margin:0">
-            <div class="arch"><img src="assets/hero.jpg" alt="Quesabirria tacos standing upright with onion, cilantro and a cup of consommé" fetchpriority="high" /></div>
+        <div class="wrap">
+          <h1>Birria by <span class="fire-word">fire.</span></h1>
+          <figure class="hero-obj" style="margin:46px auto 0">
+            <div class="disc"><img src="assets/hero.jpg" alt="Quesabirria tacos standing upright with onion, cilantro and a cup of consommé" fetchpriority="high" /></div>
             <svg class="fire-ring" viewBox="0 0 400 60" aria-hidden="true">
               <ellipse class="ring-2" cx="200" cy="30" rx="192" ry="22" />
               <ellipse cx="200" cy="30" rx="168" ry="17" />
             </svg>
-            <div class="hero-tag"><strong>The quesabirria</strong>Crisped in consommé fat, cheese to the edges</div>
           </figure>
+          <p class="hero-cap"><strong>The quesabirria</strong> — crisped in consommé fat, cheese to the edges</p>
+          <p class="hero-sub">Every layer. Every flame. Every bite.</p>
+          <p class="hero-desc">Slow-braised birria folded into handmade corn tortillas with melted cheese, crisped on the plancha and served with the consommé it was born in. Boyle Heights, from the truck window to your hands.</p>
+          <div class="hero-cta">
+            <a class="btn btn-ember" href="#menu">Order pickup</a>
+            <a class="btn btn-ghost" href="#build">Explore the flavour</a>
+          </div>
+          <div class="rating-line">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#ff7a1a" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>
+            <span><strong>4.7</strong> rating</span>
+            <span class="rating-sep" aria-hidden="true"></span>
+            <span>~1,030 Google reviews</span>
+            <span class="rating-sep" aria-hidden="true"></span>
+            <span>@tacosybirrialaunica on Instagram</span>
+          </div>
         </div>
       </section>
 
@@ -377,26 +393,24 @@
         <div class="build-scroll" id="build-scroll">
           <div class="build-pin">
             <div class="wrap">
-              <div class="sec-head">
-                <h2 class="sec-title">The Build</h2>
-                <p class="sec-note">One quesabirria, assembled the way the truck builds it. Keep scrolling.</p>
-              </div>
+              <span class="build-kicker" id="build-stepno">The Build · Step 1 of 6</span>
+              <h2 class="build-title" id="build-title">The tortilla</h2>
+              <p class="build-note">One quesabirria, assembled the way the truck builds it. Keep scrolling — it builds itself.</p>
               <div class="build-stage">
-                <div class="build-frame" id="build-frame">
+                <div class="build-disc" id="build-frame">
                   <img src="assets/build-1.jpg" alt="A stack of fresh handmade corn tortillas" />
                   <img src="assets/build-2.jpg" alt="Tortillas on the plancha covered with melting cheese and birria" loading="lazy" />
-                  <img src="assets/build-3.jpg" alt="Slow-braised birria being lifted from the pot in its consommé" loading="lazy" />
+                  <img src="assets/build-3.jpg" alt="Slow-braised birria being lifted from the pot in its consommé" loading="lazy" style="object-position:38% 50%" />
                   <img src="assets/build-4.jpg" alt="Birria tacos topped with fresh onion and cilantro, consommé alongside" loading="lazy" />
                   <img src="assets/build-5.jpg" alt="Quesabirria tacos folded and crisping on the plancha" loading="lazy" />
                   <img src="assets/build-6.jpg" alt="A folded quesabirria lifted from the plancha with a spatula, cheese pulling" loading="lazy" />
                 </div>
                 <svg class="build-ring" id="build-ring" viewBox="0 0 400 60" aria-hidden="true">
-                  <ellipse cx="200" cy="30" rx="180" ry="19" fill="none" stroke="#ff7a1a" stroke-width="1.6" />
+                  <ellipse cx="200" cy="30" rx="184" ry="20" fill="none" stroke="#ff7a1a" stroke-width="1.8" />
+                  <ellipse cx="200" cy="30" rx="158" ry="15" fill="none" stroke="#d95d06" stroke-width="1.4" opacity=".55" />
                 </svg>
               </div>
               <div class="build-cap" aria-live="polite">
-                <div class="step-no" id="build-stepno">Step 1 of 6</div>
-                <h3 id="build-title">The tortilla</h3>
                 <p id="build-text">Handmade corn tortillas — the base of everything on the truck.</p>
               </div>
               <div class="build-dots" id="build-dots" aria-hidden="true">
@@ -421,20 +435,21 @@
 
       <!-- THE BITE -->
       <section class="bite" id="bite">
-        <div class="wrap bite-grid">
-          <div>
-            <h2 class="sec-title">The Bite</h2>
-            <p class="lede">Split a quesabirria open and the cheese pulls first. Then the birria, then the heat of the consommé you dunk it in. That cup on the side is not a side — it is half the dish.</p>
-            <ul class="bite-points">
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Every taco is dipped and crisped in the fat from the top of the pot</span></li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Consommé comes with the tacos — order it con carne for the full cup</span></li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Lime, onion and cilantro on top, salsas on the side</span></li>
-            </ul>
-            <a class="btn btn-ember" href="#menu" style="padding:12px 26px">Order the quesabirria</a>
-          </div>
-          <figure class="bite-fig" style="margin:0">
-            <img src="assets/bite.jpg" alt="A quesabirria split open showing the cheese pull, with a clay bowl of consommé beside it" loading="lazy" />
+        <div class="wrap">
+          <h2 class="sec-title">The Bite</h2>
+          <p class="lede">Split a quesabirria open and the cheese pulls first. Then the birria, then the heat of the consommé you dunk it in. That cup on the side is not a side — it is half the dish.</p>
+          <figure class="bite-fig">
+            <div class="ph"><img src="assets/bite.jpg" alt="A quesabirria split open showing the cheese pull, with a clay bowl of consommé beside it" loading="lazy" /></div>
+            <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
           </figure>
+          <div class="bite-cta">
+            <a class="btn btn-outline" href="#menu">Order now</a>
+          </div>
+          <ul class="bite-points">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Every taco is dipped and crisped in the fat from the top of the pot</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Consommé comes with the tacos — order it con carne for the full cup</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Lime, onion and cilantro on top, salsas on the side</span></li>
+          </ul>
         </div>
       </section>
 
@@ -984,14 +999,16 @@
       if (reduceMotion) {
         document.body.classList.add("no-anim");
       } else {
-        buildScroll.style.height = "560vh";
+        buildScroll.style.height = "620vh";
         var frameImgs = $$("#build-frame img"), dots = $$("#build-dots span"), curStage = -1;
         function setStage(i){
           if (i === curStage) return; curStage = i;
           frameImgs.forEach(function(img, j){ img.classList.toggle("on", j === i); });
           dots.forEach(function(d, j){ d.classList.toggle("on", j <= i); });
-          $("#build-stepno").textContent = "Step " + (i+1) + " of 6";
-          $("#build-title").textContent = STAGES[i].t;
+          $("#build-stepno").textContent = "The Build · Step " + (i+1) + " of 6";
+          var titleEl = $("#build-title");
+          titleEl.textContent = STAGES[i].t;
+          titleEl.classList.remove("pop"); void titleEl.offsetWidth; titleEl.classList.add("pop");
           $("#build-text").textContent = STAGES[i].d;
           $("#build-ring").classList.toggle("show", i === STAGES.length - 1);
         }
@@ -1016,15 +1033,14 @@
       if (!reduceMotion) {
         var canvas = $("#sparks"), ctx = canvas.getContext("2d"), sparks = [], W = 0, H = 0;
         function sizeCanvas(){
-          var hero = canvas.parentElement;
-          W = canvas.width = hero.offsetWidth;
-          H = canvas.height = hero.offsetHeight;
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
         }
         sizeCanvas(); window.addEventListener("resize", sizeCanvas);
         function makeSpark(init){
           return { x: Math.random()*W, y: init ? Math.random()*H : H + 6, r: Math.random()*1.8 + .5, s: Math.random()*.55 + .22, drift: (Math.random()-.5)*.3, a: Math.random()*.5 + .18 };
         }
-        for (var i=0;i<26;i++) sparks.push(makeSpark(true));
+        for (var i=0;i<34;i++) sparks.push(makeSpark(true));
         (function loop(){
           ctx.clearRect(0,0,W,H);
           sparks.forEach(function(sp, i){
